@@ -26,6 +26,7 @@ int wgeshu = 0;
 int employeeCount = 0;
 int next_id = 1;
 FILE *fp;
+int i, k, x;
 
 int get_max_id();
 void save();
@@ -69,7 +70,7 @@ void save() {
         printf("文件保存失败\n");
         return;
     }
-    for (int i = 0; i < employeeCount; i++) {
+    for (i = 0; i < employeeCount; i++) {
         fprintf(fp, "%d %s %d %d %c %s %d %.2f %d\n",
                 e[i].id, e[i].name, e[i].age,
                 e[i].worktime, e[i].sex, e[i].marriage,
@@ -96,7 +97,7 @@ void load() {
 void wx(int start, int end) {
     FILE *fp = fopen("wupin.txt", "a");
     if (fp) {
-        for (int i = start; i < end; i++) {
+        for (i = start; i < end; i++) {
             fwrite(&j[i], sizeof(j[i]), 1, fp);
         }
         fclose(fp);
@@ -119,7 +120,7 @@ int wdu() {
 void wbaocun(){
     FILE*fp=fopen("wupin.txt","w");
     if(fp){
-        for(int i=0;i<wgeshu;i++){
+        for(i=0;i<wgeshu;i++){
             fwrite(&j[i],sizeof(j[i]),1,fp);
         }
         fclose(fp);
@@ -127,7 +128,7 @@ void wbaocun(){
 } 
 
 void chachong(int i) {
-    for (int x = 0; x < i; x++) {
+    for (x = 0; x < i; x++) {
         if (strcmp(j[x].id, j[i].id) == 0) {
             printf("编号重复，请输入新的编号：");
             scanf("%s", j[i].id);
@@ -148,7 +149,7 @@ void addEmployee() {
         return;}
     int original_count = employeeCount;
     int original_id = next_id;
-    for(int i=0; i<num; i++) {
+    for(i=0; i<num; i++) {
         struct employee newEmp;
         newEmp.id = next_id++;
         printf("\n请输入第%d位员工信息:\n", i+1);
@@ -181,7 +182,7 @@ void wtianjia() {
     scanf("%d", &geshu);
     int start = wgeshu;
 
-    for (int i = start; i < start + geshu; i++) {
+    for (i = start; i < start + geshu; i++) {
         printf("\n请输入第%d个商品的详细信息：\n", i - start + 1);
         
         printf("编号：");
@@ -223,7 +224,7 @@ void displayAll() {
     }
     printf("\nID 姓名  年龄 工龄 性别 婚姻 级别 工资    在职\n");
     printf("----------------------------------------------------\n");
-    for (int i = 0; i < employeeCount; i++) {
+    for (i = 0; i < employeeCount; i++) {
     	if(e[i].id!=-1){
             printf("%-3d %-6s %-4d %-4d %-4c %-6s %-4d %-8.2f %s\n",
                e[i].id, e[i].name, e[i].age,
@@ -236,7 +237,7 @@ void displayAll() {
 void wilulian() {
     wdu();
     printf("\n%-10s%-10s%-10s%-10s%-10s\n","编号","名称","产地","价格","数量");
-    for (int i = 0; i < wgeshu; i++) {
+    for (i = 0; i < wgeshu; i++) {
         printf("%-10s%-10s%-10s%-10.2f%-10d\n", j[i].id, j[i].name, j[i].produce, j[i].price, j[i].number);
     }
 }
@@ -249,7 +250,7 @@ void modifyEmployee() {
     char confirm;
     printf("\n请输入要修改员工的ID或姓名: ");
     scanf("%s", search);
-    for(int i = 0; i < employeeCount; i++) {
+    for(i = 0; i < employeeCount; i++) {
         if(strcmp(search, e[i].name) == 0 || atoi(search) == e[i].id) {
             found = i;
             break;
@@ -308,7 +309,7 @@ void xiugai() {
   
   wdu();
   int found = -1;
-  for (int i = 0;i<wgeshu;i++){
+  for (i = 0;i<wgeshu;i++){
       if(strcmp(j[i].id,id)==0){
           found = i;
           break;
@@ -375,6 +376,7 @@ void xiugai() {
 
 
 void deleteEmployee() {
+    int j;
     int choice;
     while(1) {
         printf("1.按ID或姓名删除\n");
@@ -392,13 +394,13 @@ void deleteEmployee() {
             printf("请输入要删除的ID或姓名: ");
             scanf("%s", input);
             int isNumber = 1;
-            for(int i = 0; input[i] != '\0'; i++) {
+            for(i = 0; input[i] != '\0'; i++) {
                 if(input[i] < '0' || input[i] > '9') {
                     isNumber = 0;
                     break;
                 }
             }
-            for(int i = 0; i < employeeCount; i++) {
+            for(i = 0; i < employeeCount; i++) {
                 if((isNumber && e[i].id == atoi(input)) || 
                    (!isNumber && strcmp(e[i].name, input) == 0)) {
                     toDelete[deleteCount] = i;
@@ -407,7 +409,7 @@ void deleteEmployee() {
             }
         } 
         else if(choice == 2) {
-            for(int i = 0; i < employeeCount; i++) {
+            for(i = 0; i < employeeCount; i++) {
                 if(e[i].tired == 0) {
                     toDelete[deleteCount] = i;
                     deleteCount++;
@@ -421,7 +423,7 @@ void deleteEmployee() {
         printf("\n找到的员工（共%d人）：\n", deleteCount);
         printf("ID  姓名   年龄 工龄 性别 婚姻  级别 工资    在职\n");
         printf("------------------------------------------------\n");
-        for(int i = 0; i < deleteCount; i++) {
+        for(i = 0; i < deleteCount; i++) {
             int idx = toDelete[i];
             printf("%-4d%-6s%-5d%-5d%-4c%-6s%-5d%-7.2f%s\n",
                   e[idx].id, e[idx].name, e[idx].age,
@@ -433,9 +435,9 @@ void deleteEmployee() {
         char confirm;
         scanf(" %c", &confirm);
         if(confirm == 'Y' || confirm == 'y') {
-            for(int i = deleteCount-1; i >= 0; i--) {
+            for(i = deleteCount-1; i >= 0; i--) {
                 int idx = toDelete[i];
-                for(int j = idx; j < employeeCount-1; j++) {
+                for(j = idx; j < employeeCount-1; j++) {
                     e[j] = e[j+1];
                 }
                 employeeCount--;
@@ -467,13 +469,13 @@ switch(choice) {
     case 1:
         printf("请输入要删除的商品ID：");
         scanf("%s", target);
-        for (int i = 0; i < wgeshu; i++) {
+        for (i = 0; i < wgeshu; i++) {
             if (strcmp(j[i].id, target) == 0) {
                 indices[count++] = i;
             }
         }
     printf("找到共%d条记录：\n", count);
-    for (int i = 0; i < count; i++) {
+    for (i = 0; i < count; i++) {
     int idx = indices[i];
     printf("\n%-10s%-10s%-10s%-10s%-10s\n","编号","名称","产地","价格","数量");
     printf("%d: %s\t%s\t%s\t%.2f\t%d\n", i+1, j[idx].id, j[idx].name, j[idx].produce, j[idx].price, j[idx].number);
@@ -482,13 +484,13 @@ switch(choice) {
     case 2:
         printf("请输入要删除的商品名称：");
         scanf("%s", target);
-        for (int i = 0; i < wgeshu; i++) {
+        for (i = 0; i < wgeshu; i++) {
             if (strcmp(j[i].name, target) == 0) {
                 indices[count++] = i;
             }
         }
    printf("找到共%d条记录：\n", count);
-   for (int i = 0; i < count; i++) {
+   for (i = 0; i < count; i++) {
     int idx = indices[i];
     printf("\n%-10s%-10s%-10s%-10s%-10s\n","编号","名称","产地","价格","数量");
     printf("%d: %s\t%s\t%s\t%.2f\t%d\n", i+1, j[idx].id, j[idx].name, j[idx].produce, j[idx].price, j[idx].number);
@@ -497,13 +499,13 @@ switch(choice) {
     case 3:
         printf("请输入要删除的产地：");
         scanf("%s", target);
-        for (int i = 0; i < wgeshu; i++) {
+        for (i = 0; i < wgeshu; i++) {
             if (strcmp(j[i].produce, target) == 0) {
                 indices[count++] = i;
             }
         }
     printf("找到共%d条记录：\n", count);
-    for (int i = 0; i < count; i++) {
+    for (i = 0; i < count; i++) {
     int idx = indices[i];
     printf("\n%-10s%-10s%-10s%-10s%-10s\n","编号","名称","产地","价格","数量");
     printf("%d: %s\t%s\t%s\t%.2f\t%d\n", i+1, j[idx].id, j[idx].name, j[idx].produce, j[idx].price, j[idx].number);
@@ -523,7 +525,7 @@ if (count == 0) {
 
 
 printf("找到共%d条记录：\n", count);
-for (int i = 0; i < count; i++) {
+for (i = 0; i < count; i++) {
     int idx = indices[i];
     printf("%d: %s\t%s\t%s\t%.2f\t%d\n", i+1, j[idx].id, j[idx].name, j[idx].produce, j[idx].price, j[idx].number);
 }
@@ -533,7 +535,7 @@ char confirm;
 scanf(" %c", &confirm);
 if (confirm == 'Y' || confirm == 'y') {
    
-    for (int i = count - 1; i >= 0; i--) {
+    for (i = count - 1; i >= 0; i--) {
         int idx = indices[i];
         memmove(&j[idx], &j[idx+1], (wgeshu - idx - 1) * sizeof(struct wupin));
         wgeshu--;
@@ -566,7 +568,7 @@ void searchEmployee() {
                 scanf("%s", input);
                 int searchId = atoi(input);
                 int isNumber = (searchId != 0 || input[0] == '0');
-                for(int i = 0; i < employeeCount; i++) {
+                for(i = 0; i < employeeCount; i++) {
                     if((isNumber && e[i].id == searchId) || 
                        (!isNumber && strcmp(e[i].name, input) == 0)) {
                         foundIndexes[foundCount++] = i;
@@ -579,7 +581,7 @@ void searchEmployee() {
                 printf("请输入性别M/F：");
                 scanf("%s", sex);
                 
-                for(int i = 0; i < employeeCount; i++) {
+                for(i = 0; i < employeeCount; i++) {
                     if(e[i].sex == sex[0]) {
                         foundIndexes[foundCount++] = i;
                     }
@@ -597,7 +599,7 @@ void searchEmployee() {
 				}else{
 					strcpy(target,"未婚");
 				}
-                for(int i = 0; i < employeeCount; i++) {
+                for(i = 0; i < employeeCount; i++) {
                     if(strcmp(e[i].marriage, target) == 0) {
                         foundIndexes[foundCount++] = i;
                     }
@@ -610,7 +612,7 @@ void searchEmployee() {
                 printf("请输入级别范围（最小 最大）：");
                 scanf("%d %d", &min, &max);
                 
-                for(int i = 0; i < employeeCount; i++) {
+                for(i = 0; i < employeeCount; i++) {
                     if(e[i].grade >= min && e[i].grade <= max) {
                         foundIndexes[foundCount++] = i;
                     }
@@ -629,7 +631,7 @@ void searchEmployee() {
             printf("\n查询结果（共%d条）：\n", foundCount);
             printf("ID 姓名  年龄 工龄 性别 婚姻 级别 工资    在职\n");
             printf("----------------------------------------------------\n");
-            for(int i = 0; i < foundCount; i++) {
+            for(i = 0; i < foundCount; i++) {
                 int idx = foundIndexes[i];
                 printf("%-3d %-6s %-4d %-4d %-4c %-6s %-4d %-8.2f %s\n",
                        e[idx].id, e[idx].name, e[idx].age,
@@ -661,7 +663,7 @@ switch(choice) {
         printf("请输入要查询的商品ID：");
         scanf("%s", target);
         printf("%-10s%-10s%-10s%-10s%-6s\n", "编号", "名称", "产地", "价格", "数量");
-        for (int i = 0; i < wgeshu; i++) {
+        for (i = 0; i < wgeshu; i++) {
             if (strcmp(j[i].id, target) == 0) {
                 printf("%-10s%-10s%-10s%-10.2f%-10d\n", j[i].id, j[i].name, j[i].produce, j[i].price, j[i].number);
                 count++;
@@ -672,7 +674,7 @@ switch(choice) {
         printf("请输入要查询的商品名称：");
         scanf("%s", target);
         printf("%-10s%-10s%-10s%-10s%-6s\n", "编号", "名称", "产地", "价格", "数量");
-        for (int i = 0; i < wgeshu; i++) {
+        for (i = 0; i < wgeshu; i++) {
             if (strcmp(j[i].name, target) == 0) {
                 printf("%-10s%-10s%-10s%-10.2f%-10d\n", j[i].id, j[i].name, j[i].produce, j[i].price, j[i].number);
                 count++;
@@ -685,7 +687,7 @@ switch(choice) {
         printf("请输入最高的单价：");
         scanf("%f", &max_price);
         printf("%-10s%-10s%-10s%-10s%-6s\n", "编号", "名称", "产地", "价格", "数量");
-        for (int i = 0; i < wgeshu; i++) {
+        for (i = 0; i < wgeshu; i++) {
             if (j[i].price >= min_price && j[i].price <= max_price) {
                 printf("%-10s%-10s%-10s%-10.2f%-10d\n", j[i].id, j[i].name, j[i].produce, j[i].price, j[i].number);
                 count++;
@@ -695,7 +697,7 @@ switch(choice) {
     case 4: 
         printf("需要补货的商品清单：\n");
         printf("%-10s%-10s%-10s%-10s%-6s\n", "编号", "名称", "产地", "价格", "数量");
-            for(int i=0; i<wgeshu; i++) {
+            for(i=0; i<wgeshu; i++) {
                 if(j[i].number == 0) {
                     printf("%-10s%-10s%-10s%-10.2f%-6d\n",j[i].id, j[i].name, j[i].produce, j[i].price, j[i].number);
                     count++;
@@ -788,10 +790,10 @@ void tongji() {
     break;
     }
 
-    struct wupin temp[wgeshu];
+    struct wupin temp[1000];
     memcpy(temp, j, sizeof(struct wupin)*wgeshu);
-    for(int i=0; i<wgeshu-1; i++) {
-    for(int k=0; k<wgeshu-i-1; k++) {
+    for(i=0; i<wgeshu-1; i++) {
+    for(k=0; k<wgeshu-i-1; k++) {
     if(temp[k].price < temp[k+1].price) {
     struct wupin t = temp[k];
     temp[k] = temp[k+1];
@@ -802,7 +804,7 @@ void tongji() {
 
     printf("\n价格降序排列：\n");
     printf("%-15s%-15s%-15s%-10s%-10s\n","编号","名称","产地","价格","数量");
-    for(int i=0; i<wgeshu; i++) {printf("%-15s%-15s%-15s%-10.2f%-10d\n",temp[i].id, temp[i].name, temp[i].produce,temp[i].price, temp[i].number);
+    for(i=0; i<wgeshu; i++) {printf("%-15s%-15s%-15s%-10.2f%-10d\n",temp[i].id, temp[i].name, temp[i].produce,temp[i].price, temp[i].number);
     }
     break;
     }
@@ -813,7 +815,7 @@ void tongji() {
     break;
     }
     int min_wupinshu = j[0].number;
-    for(int i=1; i<wgeshu; i++) {
+    for(i=1; i<wgeshu; i++) {
     if(j[i].number < min_wupinshu) {min_wupinshu = j[i].number;
     }
     }
@@ -821,7 +823,7 @@ void tongji() {
     printf("%-15s%-15s%-15s%-10s%-10s\n","编号","名称","产地","价格","数量");
                 
     int count = 0;
-    for(int i=0; i<wgeshu; i++) {
+    for(i=0; i<wgeshu; i++) {
     if(j[i].number == min_wupinshu) {
     printf("%-15s%-15s%-15s%-10.2f%-10d\n",j[i].id, j[i].name, j[i].produce,j[i].price, j[i].number);
     count++;
